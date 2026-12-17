@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ถึงพี่ยีน</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d6c9b5;--card:#f4eee3;--ink:#2f2219;--soft:#5b4838;--acc:#5a3e2b;--line:#b8a68c;--ring:#e6dac6;--olive:#6f6c4c;--clay:#7d5a45}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Sarabun',system-ui,sans-serif;background:linear-gradient(165deg,#d6c9b5,#ebe2d2 60%,#d3c4ab) fixed;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+#app{position:relative;z-index:1;width:100%;max-width:420px;pointer-events:none;display:flex;justify-content:center}
+#app>*{pointer-events:auto}
+#pg{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(107,74,50,.12);z-index:5}
+#pg i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s}
+#glow{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(150,115,75,.2),transparent 70%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.d{position:absolute;color:#a99677;opacity:.4;animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.2)}}
+.sc{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s,transform .5s}
+.sc.in{opacity:1;transform:none}
+.sc.out{opacity:0;transform:scale(.97)}
+.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px 26px;max-height:88vh;overflow:auto;text-align:center;box-shadow:0 0 0 5px var(--ring),0 0 0 6px var(--line),0 16px 36px rgba(60,40,25,.16)}
+h2{letter-spacing:.3px;font:600 20px/1.6 'Noto Serif Thai',serif;margin-bottom:10px}
+.card p{font:400 15px/1.9 'Noto Serif Thai',serif;color:var(--soft);margin-bottom:12px}
+.card p.em{color:var(--ink);font-weight:600;font-size:16.5px}
+.l p{text-align:left}
+small{display:block;color:var(--soft);font-size:12px;margin-bottom:14px}
+.rv{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.rv.show{opacity:1;transform:none}
+.bs{display:flex;flex-direction:column;gap:10px;margin-top:20px;opacity:0;pointer-events:none;transition:opacity .6s}
+.bs.show{opacity:1;pointer-events:auto}
+.b{border:0;border-radius:6px;padding:13px 18px;letter-spacing:.2px;font:600 14px Sarabun,sans-serif;color:#f8f1e5;background:var(--acc);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s cubic-bezier(.3,1.7,.5,1)}
+.b:active{transform:scale(.94)}
+.b.n{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--olive);color:#fff;font-size:11px}
+.n .i{background:var(--clay)}
+.hero{animation:pulse 1.3s ease-in-out infinite,ring 1.6s ease-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(90,62,43,.35)}to{box-shadow:0 0 0 16px rgba(107,74,50,0)}}
+.ph{width:fit-content;max-width:100%;margin:0 auto 18px;cursor:zoom-in;border-radius:8px;overflow:hidden;background:#e4d9c6;box-shadow:0 0 0 4px var(--ring),0 0 0 5px var(--line);animation:fl 3.8s ease-in-out infinite}
+.ph img{display:block;max-width:100%;max-height:34vh;width:auto;height:auto}
+.zm{position:fixed;inset:0;z-index:20;background:rgba(40,28,18,.92);display:grid;place-items:center;cursor:zoom-out;animation:zi .3s}
+.zm img{max-width:96vw;max-height:94vh;border-radius:4px}
+@keyframes zi{from{opacity:0}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.bar{height:4px;background:#e0d4c1;border-radius:2px;margin:22px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--acc) 0 12px,#8b6548 12px 24px)}
+.env{position:relative;width:290px;height:200px;background:#b9a07c;border-radius:6px;cursor:pointer;box-shadow:0 14px 30px rgba(90,60,35,.25)}
+.env>*{position:absolute}
+.pp{left:16px;right:16px;top:14px;bottom:34px;background:#fbf6ec;border-radius:3px;z-index:1;transition:transform .9s .5s;padding:14px 12px}
+.pp i{display:block;height:3px;background:#e3d6c0;margin-bottom:9px;border-radius:2px}
+.fl{left:0;top:0;width:100%;height:112px;background:#a58b66;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.fr{inset:0;background:#c7ae8a;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:2}
+.seal{left:50%;top:100px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#6e4630;color:#f3e6d0;display:grid;place-items:center;z-index:4;transition:opacity .4s}
+.hint{left:0;right:0;bottom:-34px;text-align:center;color:var(--soft);font-size:14px}
+.env.o .fl{transform:rotateX(180deg);z-index:0}
+.env.o .pp{transform:translateY(-96px)}
+.env.o .seal,.env.o .hint{opacity:0}
+#sw{position:fixed;inset:0;z-index:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:8px;padding:10px 6px}
+.mini{flex:none;font:400 14px Sarabun,sans-serif;color:#4a3425;background:#d3c3a7;border:0;border-radius:999px;padding:7px 14px;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mini.x{position:absolute;z-index:2;box-shadow:0 2px 6px rgba(70,45,25,.2)}
+.pt,.rs{position:fixed;pointer-events:none}
+.pt{color:#8a6a4a;z-index:9;animation:pp 1.2s ease-out forwards}
+@keyframes pp{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1)}}
+.rs{bottom:-30px;color:#a9906e;opacity:.5;z-index:0;animation:ri 8s linear forwards}
+@keyframes ri{to{transform:translate(var(--sx),-110vh) rotate(40deg);opacity:0}}
+#m{position:fixed;top:14px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer;z-index:6}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="pg"><i></i></div><div id="glow"></div><div id="bg" aria-hidden="true"></div>
+<div id="app"></div>
+<button id="m" aria-label="เปิด/ปิดเพลง">♪</button>
+<audio id="a" src="song.mp3" loop preload="auto"></audio>
+<script>
+/* วางไฟล์เพลงชื่อ song.mp3 และรูปคู่ชื่อ photos/8.jpg ... photos/12.jpg (เลขคือหน้า) ไว้โฟลเดอร์เดียวกับไฟล์นี้ */
+const Y='y',N='n';
+const P={
+2:{},
+3:{k:'L',t:'เทียนขอโทษที่ที่ผ่านมาเทียนเอาแต่ใจ เอาตัวเองเป็นศูนย์กลาง ทำให้พี่ยีนต้องเสียใจซ้ำแล้วซ้ำเล่า ผิดหวังกับตัวเทียนซ้ำแล้วซ้ำอีก ต้องคอยใจเย็น คอยให้โอกาส คอยให้อภัย เทียนขอโทษจริงๆ ที่เทียนเอาแต่ทำให้ทุกอย่างแย่ลงจนพี่ยีนไม่ไหว เทียนขอโทษที่เห็นแต่เรื่องของตัวเองสำคัญจนละเลยหลายๆ แง่มุมอื่นๆ ในความสัมพันธ์ ทำให้พี่ยีนต้องรู้สึกแย่กับตัวเองและสิ่งที่เกิดขึ้น',b:[['ต่อไป',4]]},
+4:{k:'L',t:'ขอบคุณพี่ยีนที่ไม่ว่าจะวันไหนๆ หรือแม้แต่ในวันที่พี่ยีนรู้สึกแย่ที่สุด แต่พี่ยีนก็ยังคอยถนุถนอมและดูแลเทียนเป็นอย่างดี คอยใจดีกับเทียน คอยบอกให้หาอะไรกิน คอยเป็นห่วงความรู้สึกเทียน คอยถามตลอดว่าเป็นอะไร ทั้งๆ ที่พี่ยีนก็แทบลุกเดินต่อไม่ไหว และการมีเทียนอยู่ ณ ตอนนี้ก็อาจไม่ได้ทำให้พี่ยีนมีความสุขได้มากเท่าที่เคย เพราะสิ่งที่เทียนเคยทำในความสัมพันธ์มันเกินกว่าจะให้อภัย',b:[['ต่อไป',5]]},
+5:{k:'L',t:'เทียนรู้ว่าการขอโอกาสจากพี่ยีนอีกครั้งอาจทำให้พี่ยีนรู้สึกว่าเทียนให้โลกหมุนรอบตัวเองอีกแล้วหรือเอาแต่ใจอีกแล้ว แต่เทียนได้เรียนรู้แล้วว่านิสัยบางอย่างที่เทียนเป็นมันทำร้ายคนรอบข้าง และคนที่เทียนรักและรักเทียนมากแค่ไหน เทียนอยากเป็นคนแก้ไขความรู้สึกไม่ดีของพี่ยีนให้หายดีเร็วขึ้น อยากอยู่ข้างๆ พี่ยีนทั้งในวันที่แย่และวันที่ดี อยากพิสูจน์ให้พี่ยีนและตัวเองได้เห็นว่าเทียนก็เป็นความสุข เป็นที่พึ่งของพี่ยีน เป็นคนที่พี่ยีนจะหันมาตอนไหนก็เจอ ได้เหมือนกัน',b:[['ต่อไป',6]]},
+6:{k:'L',t:'เทียนไม่ได้ฝืนตัวเอง และไม่ได้รู้สึกเหนื่อยเลย (แต่เครียดเพราะกังวลในผลลัพธ์อาจจะมีบ้าง)\nเทียนอยากปรับปรุงตัวเป็นคนที่ดีขึ้นและอยากทำสิ่งเหล่านี้ให้พี่ยีนจริงๆ เหมือนที่พี่ยีนพยายามปรับตัวและทำอะไรหลายๆ อย่างให้เทียนมาตลอดหลายเดือนที่ผ่านมา\nพี่ยีนสำคัญกับเทียนมากจริงๆ เทียนไม่อยากมีชีวิตที่ไม่มีพี่ยีนอยู่ข้างๆ เทียนอยากขอโอกาสแก้ไขปัญหาที่เทียนเป็นคนก่อ',b:[['ต่อไป',7]]},
+7:{k:'L',t:'พี่ยีนยังไม่ต้องเชื่อในตัวเทียนก็ได้ แต่เทียนจะค่อยๆ พิสูจน์ไปเรื่อยๆ จาก 1 สัปดาห์ 2 สัปดาห์ 4 สัปดาห์ หรือ 3 เดือน 6 เดือน ต่อจากนี้ เทียนจะแก้ไขไปทีละข้อ ไม่ว่าจะเรื่องประชด รักษาคำพูด ทะเลาะแล้วจำไม่ได้ ความใส่ใจที่มีไม่มากพอ เทียนจะค่อยๆ แก้ไข ให้พี่ยีนค่อยๆ กลับมาเปิดใจ และรักเทียนใหม่อีกครั้งนึง',b:[['ต่อไป',8]]},
+8:{ph:1,t:'พี่ยีนเคยบอกเทียนว่าพี่ยีนอยากกลับมารักตัวเองบ้าง\n*เทียนขอเป็นอีกคนที่ช่วยให้พี่ยีนรักตัวเองมากขึ้นอีกได้ไหม',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ยังไม่แน่ใจ ไม่มั่นใจเลย',9,N]]},
+9:{ph:1,t:'เทียนรู้ว่าที่ผ่านมาเทียนทำร้ายจิตใจพี่ยีน ทำให้พี่ยีนเสียใจมาเยอะมากๆ\n*เทียนขอโอกาสแก้ไขได้มั้ย เทียนจะค่อยๆ แก้ไปเรื่อยๆ ไม่ให้พี่ยีนต้องรู้สึกเหนื่อยเลย',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ไม่มั่นใจจริงๆ',10,N]]},
+10:{ph:1,t:'สิ่งที่เทียนพยายามทำอยู่ พี่ยีนน่าจะกลัวว่าวันนึงเทียนจะฝืนต่อไม่ไหว จนกลายเป็นทะเลาะครั้งใหญ่ ลามไปถึงคำพูดที่ทำร้ายจิตใจกัน และพี่ยีนจะรับไว้ไม่ได้\n*เทียนไม่ได้ฝืนอยู่จริงๆ เทียนอยากขอโอกาสแก้ไขในสิ่งที่เทียนทำให้พี่ยีนเสียใจได้มั้ย',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ยังไม่มั่นใจจริงๆ นั่นแหละ',11,N]]},
+11:{ph:1,t:'เทียนอยู่ไม่ได้จริงๆ ถ้าไม่มีพี่ยีน เทียนรู้สึกผิดมากจริงๆ และอยากตั้งใจรักพี่ยีนให้ดี เทียนอยากสร้างบ้านของเราให้แข็งแรงตั้งแต่ฐานถึงยอด เทียนจะใจเย็นลงมากๆ จะคิดก่อนพูด จะไม่เอาชนะและ เพราะเทียนก็อยากอยู่ในความสัมพันธ์ที่เราทั้งสองคนจูงมือผ่านเรื่องต่างๆ ไปด้วยกัน ไม่ใช่แข่งกันว่าใครจะชนะ\n*เทียนขอเริ่มต้นใหม่กับพี่ยีนได้มั้ยคับ',b:[['พี่ไม่มั่นใจ เทียนไม่ทำร้ายพี่ได้มั้ย',14,Y],['พี่ไม่อยากมีเทียนในชีวิตแล้ว',12,N]]},
+12:{ph:1,t:'*เทียนขอโทษจริงๆที่ทำให้พี่ยีนเสียใจ\n*แต่เทียนรักพี่ยีนจริงๆ นะ\nต่อให้พี่ยีนจะไม่อยากมีเทียนอีกแล้ว เทียนก็ยังอยากง้อพี่ยีนต่อไปเรื่อยๆ ไปตลอดชีวิต',b:[['ครั้งสุดท้ายแล้วนะ',14,Y],['พี่ว่าพี่ไม่อยากมีเทียนแล้วจริงๆ',13,N]]},
+13:{t:'*เทียนผิดไปแล้วจริงๆ เทียนขอโอกาสแก้ตัวเป็นครั้งสุดท้ายได้มั้ย',b:[['เทียนอยากมีพี่ยีนในทุกๆ วันจริงๆ นะ',14,Y],['ยังไม่ยกโทษ','x',N]]},
+14:{t:'*เทียนจะทำให้ทุกอย่างดีขึ้นจริงๆ ดีกันนะ\nเทียนจะเปลี่ยนแปลงตัวเอง\nถ้าพี่ยีนโอเค วันนี้เราไปเดตกันต่อดีมั้ย',b:[['🍣 ไปหาของอร่อยกินกัน',15],['🎬 ดู Dune หรือ Doomsday กันมั้ย',16],['💻 นั่งทำงานอยู่ข้างๆ กันดีมั้ย',17],['🫂 แค่อยู่ด้วยกันเฉยๆ ก็ได้',18]]},
+15:{t:'*วันนี้พี่ยีนอยากกินอะไรเป็นพิเศษมั้ย ไปกินด้วยกันนะ จะเบอร์เกอร์หรือแซลมอน ชาบู ปิ้งย่าง เทียนกินได้หมดเลย\nหลังจากวันนี้ไปเทียนอยากให้พี่ยีนได้กินของนอกบ้านตามใจตัวเองบ้าง ไม่ว่าจะกับเทียนหรือเพื่อนพี่ยีน\nพี่ยีนให้โอกาสเทียนได้เป็นแฟนนั่งกินข้าวกับพี่ยีนได้มั้ยคับ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
+16:{t:'*วันนี้อาจจะดูได้แค่เรื่องเดียว พี่ยีนอยากดูเรื่องไหนก่อนงับ\nส่วนอีกเรื่องเทียนก็อยากเป็นคนที่พี่ยีนเลือกจะไปดูหนังด้วยนะ เทียนอยากดูหนังทุกเรื่องกับพี่ยีนจริงๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ย',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
+17:{t:'*ถ้างานเยอะ มานั่งทำงานข้างๆ กันนะ มีอะไรที่เทียนช่วยได้ พี่ยีนบอกเทียนนะ\nเทียนอยากนั่งเฝ้าพี่ยีนทำงานไปตลอดชีวิตของเทียนเลย พี่ยีนให้โอกาสเทียนได้อยู่เฝ้าพี่ยีนทำงานต่อนะ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
+18:{t:'*แค่อยู่กับพี่ยีนเทียนก็มีความสุขมากๆ แล้ว\nเทียนอยากให้พี่ยีนมีความสุขเวลาอยู่กับเทียนเหมือนกัน ให้โอกาสเทียนได้แก้ตัวทำให้ทุกวันของเราเป็นวันที่ดีต่อจากนี้นะ ได้มั้ยงับ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
+19:{t:'*เทียนขอโทษนะ\nเทียนอยากขอโอกาสแก้ไขตัวเองจริงๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ย เทียนอยากให้ค่อยๆ ทำให้เรากลับมาเป็นเหมือนเดิม ใช้เวลานานแค่ไหน เทียนก็รอได้ เทียนจะไม่น้อยใจ จะไม่โวยวาย แค่มีพี่ยีนอยู่ในชีวิต เทียนก็มีความสุขมากๆ แล้ว',b:[['พี่ให้โอกาสเทียนอีกครั้งก็ได้',21,Y],['พี่ไม่เอาแล้ว',20,N]]},
+20:{t:'เทียนรู้สาเหตุที่ทำให้พี่ยีนต้องการระยะห่างจากเทียนแล้ว เทียนอยากแก้ไขให้ทุกอย่างดีขึ้น อยากดูแลพี่ยีนในวันที่พี่ยีนเหนื่อยจากงาน อยากคอยเป็นกำลังใจให้ ไม่ว่าพี่ยีนจะไปที่ไหน หันกลับมาเทียนก็อยากเป็นคนที่พี่จะหันกลับมาเจอได้เสมอ\n*เทียนขอโทษที่เทียนรู้ตัวช้ามากๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ยคับ',b:[['ครั้งสุดท้ายจริงๆ นะเทียน',21,Y]]},
+21:{k:'F',t:'*ขอบคุณที่ให้โอกาสเด็กดื้อของพี่ยีนคนนี้อีกครั้งนะ\nเทียนจะเปลี่ยนแปลงตัวเองให้เห็นเรื่อยๆ ในทุกๆวัน พี่ยีนไม่ต้องกดดันตัวเองให้เชื่อใจเทียนตอนนี้ เทียนจะทำให้เห็นเองว่าเทียนสามารถทำให้บ้านของเราแข็งแรงได้จริงๆ\nขอบคุณที่ปรับตัวเข้าหาเทียนมาตลอด และขอบคุณที่ให้โอกาสเทียนได้ปรับตัวอีกครั้งเพื่ออนาคตของเราสองคนนะคับ\nรักพี่ยีนมากๆ และอยากอยู่กับพี่ยีนตลอดไปงับ\n*เทียน',b:[]}
+};
+const $=document.getElementById('app'),A=document.getElementById('a'),q=s=>document.querySelector(s);
+const bar=q('#pg i'),glow=q('#glow'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=a=>a[Math.random()*a.length|0],later=(f,t)=>tm.push(setTimeout(f,t));
+let tm=[],amb=null,busy=false,sw=0;
+P[2]={h:'เทียนมีอะไรอยากบอกพี่ยีนนิดนึง...',t:'ลองกดดูได้มั้ย',b:[['กดดู',3]]};
+[15,16,17,18,19,20,21].forEach(n=>P[n].ph=1);
+const body=t=>t.split('\n').map(x=>x[0]=='*'?'<p class="rv em">'+x.slice(1)+'</p>':'<p class="rv">'+x+'</p>').join('');
+['◆','·','◇','◆','·','◇','◆','·'].forEach((c,i)=>{const e=document.createElement('span');e.className='d';e.textContent=c;e.style.cssText='left:'+((i*37+8)%92)+'%;top:'+((i*53+6)%90)+'%;font-size:'+(10+(i%4)*4)+'px;animation-delay:-'+i*.7+'s;animation-duration:'+(3.5+(i%3))+'s';q('#bg').appendChild(e)});
+function pop(x,y,n,far){for(let i=0;i<n;i++){const e=document.createElement('span'),a=Math.random()*6.283,r=(far||70)*(.5+Math.random()*.8);e.className='pt';e.textContent=rnd(['◆','◇','·']);e.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(14+Math.random()*14)+'px;--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-30)+'px;--r:'+(Math.random()-.5)*90+'deg';e.onanimationend=()=>e.remove();document.body.appendChild(e)}}
+function rise(){if(document.hidden||document.querySelectorAll('.rs').length>26)return;const e=document.createElement('span');e.className='rs';e.textContent=rnd(['◆','◇','·']);e.style.cssText='left:'+Math.random()*94+'%;font-size:'+(14+Math.random()*14)+'px;--sx:'+(Math.random()-.5)*60+'px';e.onanimationend=()=>e.remove();document.body.appendChild(e)}
+const arm=c=>requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));
+function reveal(c,n){
+  let t=RM?50:450;
+  c.querySelectorAll('.rv').forEach(e=>{later(()=>e.classList.add('show'),t);t+=Math.min(2400,500+e.textContent.length*16)});
+  later(()=>{const b=c.querySelector('.bs');b&&b.classList.add('show');if(n==21)[0,1,2].forEach(i=>setTimeout(()=>pop(innerWidth/2,innerHeight*.4,14,170),i*500))},t);
+  c.onclick=e=>{if(e.target.closest('button'))return;tm.forEach(clearTimeout);tm=[];c.querySelectorAll('.rv,.bs').forEach(x=>x.classList.add('show'))}
+}
+function render(n,open){
+  bar.style.width=(n/21*100)+'%';glow.style.opacity=n>=14?.9:0;
+  if(n>=14&&!RM)amb=setInterval(rise,n==21?600:1400);
+  const c=document.createElement('div');c.className='card sc';
+  if(n==1){
+    c.innerHTML='<h2>อย่าเพิ่งปิดหน้านี้นะ</h2><div class="bar"><i id="f"></i></div><p id="pc">0%</p>';$.appendChild(c);arm(c);
+    let v=0;const t=setInterval(()=>{v=Math.min(100,v+Math.random()*9+3);q('#f').style.width=v+'%';q('#pc').textContent=Math.floor(v)+'%';if(v>=100){clearInterval(t);setTimeout(()=>go(2),600)}},180);return;
+  }
+  if(n==3&&!open){
+    c.className='env sc';c.innerHTML='<div class="pp"><i></i><i></i><i></i><i></i></div><div class="fl"></div><div class="fr"></div><div class="seal">◆</div><span class="hint">แตะเพื่อเปิดซอง</span>';$.appendChild(c);arm(c);
+    c.onclick=()=>{if(c.classList.contains('o'))return;c.classList.add('o');const r=c.getBoundingClientRect();pop(r.left+r.width/2,r.top+60,12,110);setTimeout(()=>go(3,1),1700)};return;
+  }
+  const p=P[n];if(p.k)c.classList.add('l');
+  let h=(p.ph?'<div class="ph"><img src="photos/'+n+'.jpg" alt="" onerror="this.parentNode.remove()"></div>':'')+(p.h?'<h2 class="rv">'+p.h+'</h2>':'')+(p.k=='L'?'<small class="rv">จดหมายแผ่นที่ '+(n-2)+' จาก 5</small>':'')+body(p.t)+'<div class="bs">';
+  p.b.forEach(([l,to,k])=>{h+='<button class="b'+(k==N?' n':'')+'" data-to="'+to+'">'+(k==Y?'<span class="i">✓</span>':k==N?'<span class="i">✕</span>':'')+l+'</button>'});
+  c.innerHTML=h+'</div>';$.appendChild(c);arm(c);reveal(c,n);
+}
+function go(n,open){
+  if(busy)return;busy=true;tm.forEach(clearTimeout);tm=[];clearInterval(amb);
+  const w=q('#sw');w&&w.remove();
+  const old=$.firstElementChild;if(old){old.classList.remove('in');old.classList.add('out')}
+  setTimeout(()=>{$.innerHTML='';render(n,open);busy=false},old?450:0);
+}
+const W=['เทียนขอโทษนะ','ขอโอกาสอีกครั้งนะ','เทียนรักพี่ยีนนะ','เทียนผิดไปแล้ว','ให้เทียนแก้ตัวนะ','ขอโทษจริงๆ','อย่าเพิ่งไปนะ','ขอเวลาพิสูจน์นะ','เทียนอยู่ตรงนี้เสมอ','เทียนสัญญานะ','รักพี่ยีนนะ','ขอโทษนะพี่ยีน'];
+function mk(x){const s=document.createElement('button');s.className='mini'+(x?' x':'');s.textContent=rnd(W);s.dataset.o=(.75+Math.random()*.25).toFixed(2);s.style.opacity=s.dataset.o;return s}
+function fly(k,ox,oy,d){if(RM)return;const r=k.getBoundingClientRect();k.style.transform='translate('+(ox-r.left-r.width/2)+'px,'+(oy-r.top-r.height/2)+'px) scale(.1)';k.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.transition='transform .7s cubic-bezier(.2,.8,.25,1) '+d+'ms,opacity .35s '+d+'ms';k.style.transform='';k.style.opacity=k.dataset.o}))}
+function swarm(b){
+  const r=b.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,box=document.createElement('div');box.id='sw';document.body.appendChild(box);b.remove();
+  for(let g=0;g<40&&box.scrollHeight<=box.clientHeight+40;g++)for(let k=0;k<30;k++)box.appendChild(mk());
+  [...box.children].forEach(k=>{const p=k.getBoundingClientRect();if(p.top<innerHeight)fly(k,ox,oy,Math.hypot(p.left-ox,p.top-oy)*.5)});
+  box.onclick=e=>{const t=e.target.closest('.mini');if(!t)return;sw++;const p=t.getBoundingClientRect(),old=box.querySelectorAll('.x');for(let k=0;k<old.length-300;k++)old[k].remove();
+    for(let k=0;k<Math.min(6+sw*2,30);k++){const s=mk(1);box.appendChild(s);s.style.left=Math.random()*Math.max(1,innerWidth-s.offsetWidth)+'px';s.style.top=(8+Math.floor(Math.random()*Math.floor((innerHeight-16)/34))*34)+'px';fly(s,p.left+p.width/2,p.top+p.height/2,k*25)}};
+  const y=q('.b:not(.n)');y&&y.classList.add('hero');
+}
+$.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const to=b.dataset.to;if(to=='x')return swarm(b);b.disabled=true;const r=b.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,9);setTimeout(()=>go(+to),420)});
+document.addEventListener('click',e=>{const i=e.target.closest('.ph img');if(!i)return;const z=document.createElement('div');z.className='zm';z.innerHTML='<img src="'+i.src+'" alt="">';z.onclick=ev=>{ev.stopPropagation();z.remove()};document.body.appendChild(z)});
+document.addEventListener('click',()=>{A.paused&&A.play().catch(()=>{})},{once:true});
+q('#m').onclick=e=>{e.stopPropagation();A.muted=!A.muted;if(!A.muted&&A.paused)A.play().catch(()=>{});e.target.style.opacity=A.muted?.4:1};
+go(1);
+</script>
+</body>
+</html>
