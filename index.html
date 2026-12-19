@@ -9,7 +9,7 @@
 :root{--bg:#d6c9b5;--card:#f4eee3;--ink:#2f2219;--soft:#5b4838;--acc:#5a3e2b;--line:#b8a68c;--ring:#e6dac6;--olive:#6f6c4c;--clay:#7d5a45}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:'Sarabun',system-ui,sans-serif;background:linear-gradient(165deg,#d6c9b5,#ebe2d2 60%,#d3c4ab) fixed;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+body{font-family:'Sarabun',system-ui,sans-serif;background:linear-gradient(165deg,#d6c9b5,#ebe2d2 60%,#d3c4ab);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
 #app{position:relative;z-index:1;width:100%;max-width:420px;pointer-events:none;display:flex;justify-content:center}
 #app>*{pointer-events:auto}
 #pg{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(107,74,50,.12);z-index:5}
@@ -18,16 +18,16 @@ body{font-family:'Sarabun',system-ui,sans-serif;background:linear-gradient(165de
 #bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .d{position:absolute;color:#a99677;opacity:.4;animation:tw 5s ease-in-out infinite}
 @keyframes tw{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.2)}}
-.sc{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s,transform .5s}
+.sc{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s,transform .5s;will-change:opacity,transform}
 .sc.in{opacity:1;transform:none}
-.sc.out{opacity:0;transform:scale(.97)}
+.sc.out{opacity:0;transform:scale(.97);transition-duration:.3s}
 .card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px 26px;max-height:88vh;overflow:auto;text-align:center;box-shadow:0 0 0 5px var(--ring),0 0 0 6px var(--line),0 16px 36px rgba(60,40,25,.16)}
 h2{letter-spacing:.3px;font:600 20px/1.6 'Noto Serif Thai',serif;margin-bottom:10px}
-.card p{font:400 15px/1.9 'Noto Serif Thai',serif;color:var(--soft);margin-bottom:12px}
-.card p.em{color:var(--ink);font-weight:600;font-size:16.5px}
+.card p{font:400 16px/1.85 Sarabun,sans-serif;color:var(--soft);margin-bottom:12px}
+.card p.em{color:var(--ink);font-weight:600;font-size:17px;font-family:'Noto Serif Thai',serif}
 .l p{text-align:left}
 small{display:block;color:var(--soft);font-size:12px;margin-bottom:14px}
-.rv{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.rv{opacity:0;transform:translateY(8px);transition:opacity .55s,transform .55s}
 .rv.show{opacity:1;transform:none}
 .bs{display:flex;flex-direction:column;gap:10px;margin-top:20px;opacity:0;pointer-events:none;transition:opacity .6s}
 .bs.show{opacity:1;pointer-events:auto}
@@ -40,12 +40,12 @@ small{display:block;color:var(--soft);font-size:12px;margin-bottom:14px}
 .hero{animation:pulse 1.3s ease-in-out infinite,ring 1.6s ease-out infinite}
 @keyframes pulse{50%{transform:scale(1.04)}}
 @keyframes ring{from{box-shadow:0 0 0 0 rgba(90,62,43,.35)}to{box-shadow:0 0 0 16px rgba(107,74,50,0)}}
-.ph{width:fit-content;max-width:100%;margin:0 auto 18px;cursor:zoom-in;border-radius:8px;overflow:hidden;background:#e4d9c6;box-shadow:0 0 0 4px var(--ring),0 0 0 5px var(--line);animation:fl 3.8s ease-in-out infinite}
+.ph{width:fit-content;max-width:100%;margin:0 auto 18px;cursor:zoom-in;border-radius:8px;overflow:hidden;background:#e4d9c6;box-shadow:0 0 0 4px var(--ring),0 0 0 5px var(--line);animation:fl 3.8s ease-in-out infinite;will-change:transform}
 .ph img{display:block;max-width:100%;max-height:34vh;width:auto;height:auto}
 .zm{position:fixed;inset:0;z-index:20;background:rgba(40,28,18,.92);display:grid;place-items:center;cursor:zoom-out;animation:zi .3s}
 .zm img{max-width:96vw;max-height:94vh;border-radius:4px}
 @keyframes zi{from{opacity:0}}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .bar{height:4px;background:#e0d4c1;border-radius:2px;margin:22px 0 10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--acc) 0 12px,#8b6548 12px 24px)}
 .env{position:relative;width:290px;height:200px;background:#b9a07c;border-radius:6px;cursor:pointer;box-shadow:0 14px 30px rgba(90,60,35,.25)}
@@ -89,8 +89,8 @@ const P={
 8:{ph:1,t:'พี่ยีนเคยบอกเทียนว่าพี่ยีนอยากกลับมารักตัวเองบ้าง\n*เทียนขอเป็นอีกคนที่ช่วยให้พี่ยีนรักตัวเองมากขึ้นอีกได้ไหม',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ยังไม่แน่ใจ ไม่มั่นใจเลย',9,N]]},
 9:{ph:1,t:'เทียนรู้ว่าที่ผ่านมาเทียนทำร้ายจิตใจพี่ยีน ทำให้พี่ยีนเสียใจมาเยอะมากๆ\n*เทียนขอโอกาสแก้ไขได้มั้ย เทียนจะค่อยๆ แก้ไปเรื่อยๆ ไม่ให้พี่ยีนต้องรู้สึกเหนื่อยเลย',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ไม่มั่นใจจริงๆ',10,N]]},
 10:{ph:1,t:'สิ่งที่เทียนพยายามทำอยู่ พี่ยีนน่าจะกลัวว่าวันนึงเทียนจะฝืนต่อไม่ไหว จนกลายเป็นทะเลาะครั้งใหญ่ ลามไปถึงคำพูดที่ทำร้ายจิตใจกัน และพี่ยีนจะรับไว้ไม่ได้\n*เทียนไม่ได้ฝืนอยู่จริงๆ เทียนอยากขอโอกาสแก้ไขในสิ่งที่เทียนทำให้พี่ยีนเสียใจได้มั้ย',b:[['ได้สิ ได้เสมอเลย',14,Y],['พี่ยังไม่มั่นใจจริงๆ นั่นแหละ',11,N]]},
-11:{ph:1,t:'เทียนอยู่ไม่ได้จริงๆ ถ้าไม่มีพี่ยีน เทียนรู้สึกผิดมากจริงๆ และอยากตั้งใจรักพี่ยีนให้ดี เทียนอยากสร้างบ้านของเราให้แข็งแรงตั้งแต่ฐานถึงยอด เทียนจะใจเย็นลงมากๆ จะคิดก่อนพูด จะไม่เอาชนะและ เพราะเทียนก็อยากอยู่ในความสัมพันธ์ที่เราทั้งสองคนจูงมือผ่านเรื่องต่างๆ ไปด้วยกัน ไม่ใช่แข่งกันว่าใครจะชนะ\n*เทียนขอเริ่มต้นใหม่กับพี่ยีนได้มั้ยคับ',b:[['พี่ไม่มั่นใจ เทียนไม่ทำร้ายพี่ได้มั้ย',14,Y],['พี่ไม่อยากมีเทียนในชีวิตแล้ว',12,N]]},
-12:{ph:1,t:'*เทียนขอโทษจริงๆที่ทำให้พี่ยีนเสียใจ\n*แต่เทียนรักพี่ยีนจริงๆ นะ\nต่อให้พี่ยีนจะไม่อยากมีเทียนอีกแล้ว เทียนก็ยังอยากง้อพี่ยีนต่อไปเรื่อยๆ ไปตลอดชีวิต',b:[['ครั้งสุดท้ายแล้วนะ',14,Y],['พี่ว่าพี่ไม่อยากมีเทียนแล้วจริงๆ',13,N]]},
+11:{ph:1,t:'เทียนอยู่ไม่ได้จริงๆ ถ้าไม่มีพี่ยีน เทียนรู้สึกผิดมากจริงๆ และอยากตั้งใจรักพี่ยีนให้ดี เทียนอยากสร้างบ้านของเราให้แข็งแรงตั้งแต่ฐานถึงยอด เทียนจะใจเย็นลงมากๆ จะคิดก่อนพูด จะไม่เอาชนะแล้ว เพราะเทียนก็อยากอยู่ในความสัมพันธ์ที่เราทั้งสองคนจูงมือผ่านเรื่องต่างๆ ไปด้วยกัน ไม่ใช่แข่งกันว่าใครจะชนะ\n*เทียนขอเริ่มต้นใหม่กับพี่ยีนได้มั้ยคับ',b:[['ได้สิ',14,Y],['พี่ไม่มั่นใจจริงๆ',12,N]]},
+12:{ph:1,t:'*เทียนขอโทษจริงๆที่ทำให้พี่ยีนเสียใจ\n*แต่เทียนรักพี่ยีนจริงๆ นะ\nต่อให้พี่ยีนจะไม่อยากมีเทียนอีกแล้ว เทียนก็ยังอยากง้อพี่ยีนต่อไปเรื่อยๆ นะงับ',b:[['ครั้งสุดท้ายแล้วนะ',14,Y],['พี่ว่าพี่ไม่อยากมีเทียนแล้วจริงๆ',13,N]]},
 13:{t:'*เทียนผิดไปแล้วจริงๆ เทียนขอโอกาสแก้ตัวเป็นครั้งสุดท้ายได้มั้ย',b:[['เทียนอยากมีพี่ยีนในทุกๆ วันจริงๆ นะ',14,Y],['ยังไม่ยกโทษ','x',N]]},
 14:{t:'*เทียนจะทำให้ทุกอย่างดีขึ้นจริงๆ ดีกันนะ\nเทียนจะเปลี่ยนแปลงตัวเอง\nถ้าพี่ยีนโอเค วันนี้เราไปเดตกันต่อดีมั้ย',b:[['🍣 ไปหาของอร่อยกินกัน',15],['🎬 ดู Dune หรือ Doomsday กันมั้ย',16],['💻 นั่งทำงานอยู่ข้างๆ กันดีมั้ย',17],['🫂 แค่อยู่ด้วยกันเฉยๆ ก็ได้',18]]},
 15:{t:'*วันนี้พี่ยีนอยากกินอะไรเป็นพิเศษมั้ย ไปกินด้วยกันนะ จะเบอร์เกอร์หรือแซลมอน ชาบู ปิ้งย่าง เทียนกินได้หมดเลย\nหลังจากวันนี้ไปเทียนอยากให้พี่ยีนได้กินของนอกบ้านตามใจตัวเองบ้าง ไม่ว่าจะกับเทียนหรือเพื่อนพี่ยีน\nพี่ยีนให้โอกาสเทียนได้เป็นแฟนนั่งกินข้าวกับพี่ยีนได้มั้ยคับ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
@@ -98,23 +98,25 @@ const P={
 17:{t:'*ถ้างานเยอะ มานั่งทำงานข้างๆ กันนะ มีอะไรที่เทียนช่วยได้ พี่ยีนบอกเทียนนะ\nเทียนอยากนั่งเฝ้าพี่ยีนทำงานไปตลอดชีวิตของเทียนเลย พี่ยีนให้โอกาสเทียนได้อยู่เฝ้าพี่ยีนทำงานต่อนะ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
 18:{t:'*แค่อยู่กับพี่ยีนเทียนก็มีความสุขมากๆ แล้ว\nเทียนอยากให้พี่ยีนมีความสุขเวลาอยู่กับเทียนเหมือนกัน ให้โอกาสเทียนได้แก้ตัวทำให้ทุกวันของเราเป็นวันที่ดีต่อจากนี้นะ ได้มั้ยงับ',b:[['ไปด้วยกันนะ',19,Y],['อ่านช้อยส์อื่นดีกว่า',14,N]]},
 19:{t:'*เทียนขอโทษนะ\nเทียนอยากขอโอกาสแก้ไขตัวเองจริงๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ย เทียนอยากให้ค่อยๆ ทำให้เรากลับมาเป็นเหมือนเดิม ใช้เวลานานแค่ไหน เทียนก็รอได้ เทียนจะไม่น้อยใจ จะไม่โวยวาย แค่มีพี่ยีนอยู่ในชีวิต เทียนก็มีความสุขมากๆ แล้ว',b:[['พี่ให้โอกาสเทียนอีกครั้งก็ได้',21,Y],['พี่ไม่เอาแล้ว',20,N]]},
-20:{t:'เทียนรู้สาเหตุที่ทำให้พี่ยีนต้องการระยะห่างจากเทียนแล้ว เทียนอยากแก้ไขให้ทุกอย่างดีขึ้น อยากดูแลพี่ยีนในวันที่พี่ยีนเหนื่อยจากงาน อยากคอยเป็นกำลังใจให้ ไม่ว่าพี่ยีนจะไปที่ไหน หันกลับมาเทียนก็อยากเป็นคนที่พี่จะหันกลับมาเจอได้เสมอ\n*เทียนขอโทษที่เทียนรู้ตัวช้ามากๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ยคับ',b:[['ครั้งสุดท้ายจริงๆ นะเทียน',21,Y]]},
+20:{t:'เทียนรู้สาเหตุที่ทำให้พี่ยีนต้องการระยะห่างจากเทียนแล้ว เทียนอยากแก้ไขให้ทุกอย่างดีขึ้น อยากดูแลพี่ยีนในวันที่พี่ยีนเหนื่อยจากงาน อยากคอยเป็นกำลังใจให้ ไม่ว่าพี่ยีนจะไปที่ไหน หันกลับมาเทียนก็อยากเป็นคนที่พี่ยีนจะหันกลับมาเจอได้เสมอ\n*เทียนขอโทษที่เทียนรู้ตัวช้ามากๆ พี่ยีนให้โอกาสเทียนอีกครั้งได้มั้ยคับ',b:[['ครั้งสุดท้ายจริงๆ นะเทียน',21,Y]]},
 21:{k:'F',t:'*ขอบคุณที่ให้โอกาสเด็กดื้อของพี่ยีนคนนี้อีกครั้งนะ\nเทียนจะเปลี่ยนแปลงตัวเองให้เห็นเรื่อยๆ ในทุกๆวัน พี่ยีนไม่ต้องกดดันตัวเองให้เชื่อใจเทียนตอนนี้ เทียนจะทำให้เห็นเองว่าเทียนสามารถทำให้บ้านของเราแข็งแรงได้จริงๆ\nขอบคุณที่ปรับตัวเข้าหาเทียนมาตลอด และขอบคุณที่ให้โอกาสเทียนได้ปรับตัวอีกครั้งเพื่ออนาคตของเราสองคนนะคับ\nรักพี่ยีนมากๆ และอยากอยู่กับพี่ยีนตลอดไปงับ\n*เทียน',b:[]}
 };
 const $=document.getElementById('app'),A=document.getElementById('a'),q=s=>document.querySelector(s);
 const bar=q('#pg i'),glow=q('#glow'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=a=>a[Math.random()*a.length|0],later=(f,t)=>tm.push(setTimeout(f,t));
 let tm=[],amb=null,busy=false,sw=0;
-P[2]={h:'เทียนมีอะไรอยากบอกพี่ยีนนิดนึง...',t:'ลองกดดูได้มั้ย',b:[['กดดู',3]]};
+P[2]={h:'เทียนมีอะไรอยากบอกพี่ยีน',t:'ลองกดดูได้มั้ย',b:[['กดดู',3]]};
 [15,16,17,18,19,20,21].forEach(n=>P[n].ph=1);
+[8,9,10,11,12,15,16,17,18,19,20,21].forEach(n=>{const i=new Image();i.src='photos/'+n+'.jpg'});
 const body=t=>t.split('\n').map(x=>x[0]=='*'?'<p class="rv em">'+x.slice(1)+'</p>':'<p class="rv">'+x+'</p>').join('');
 ['◆','·','◇','◆','·','◇','◆','·'].forEach((c,i)=>{const e=document.createElement('span');e.className='d';e.textContent=c;e.style.cssText='left:'+((i*37+8)%92)+'%;top:'+((i*53+6)%90)+'%;font-size:'+(10+(i%4)*4)+'px;animation-delay:-'+i*.7+'s;animation-duration:'+(3.5+(i%3))+'s';q('#bg').appendChild(e)});
 function pop(x,y,n,far){for(let i=0;i<n;i++){const e=document.createElement('span'),a=Math.random()*6.283,r=(far||70)*(.5+Math.random()*.8);e.className='pt';e.textContent=rnd(['◆','◇','·']);e.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(14+Math.random()*14)+'px;--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-30)+'px;--r:'+(Math.random()-.5)*90+'deg';e.onanimationend=()=>e.remove();document.body.appendChild(e)}}
 function rise(){if(document.hidden||document.querySelectorAll('.rs').length>26)return;const e=document.createElement('span');e.className='rs';e.textContent=rnd(['◆','◇','·']);e.style.cssText='left:'+Math.random()*94+'%;font-size:'+(14+Math.random()*14)+'px;--sx:'+(Math.random()-.5)*60+'px';e.onanimationend=()=>e.remove();document.body.appendChild(e)}
 const arm=c=>requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));
+const SEQ=[3,4,5,6,7,19,20,21];
 function reveal(c,n){
-  let t=RM?50:450;
-  c.querySelectorAll('.rv').forEach(e=>{later(()=>e.classList.add('show'),t);t+=Math.min(2400,500+e.textContent.length*16)});
+  let t=RM?50:300;const sq=SEQ.includes(n);
+  c.querySelectorAll('.rv').forEach(e=>{later(()=>e.classList.add('show'),t);if(sq)t+=Math.min(1100,300+e.textContent.length*6)});if(!sq)t+=350;
   later(()=>{const b=c.querySelector('.bs');b&&b.classList.add('show');if(n==21)[0,1,2].forEach(i=>setTimeout(()=>pop(innerWidth/2,innerHeight*.4,14,170),i*500))},t);
   c.onclick=e=>{if(e.target.closest('button'))return;tm.forEach(clearTimeout);tm=[];c.querySelectorAll('.rv,.bs').forEach(x=>x.classList.add('show'))}
 }
@@ -133,13 +135,13 @@ function render(n,open){
   const p=P[n];if(p.k)c.classList.add('l');
   let h=(p.ph?'<div class="ph"><img src="photos/'+n+'.jpg" alt="" onerror="this.parentNode.remove()"></div>':'')+(p.h?'<h2 class="rv">'+p.h+'</h2>':'')+(p.k=='L'?'<small class="rv">จดหมายแผ่นที่ '+(n-2)+' จาก 5</small>':'')+body(p.t)+'<div class="bs">';
   p.b.forEach(([l,to,k])=>{h+='<button class="b'+(k==N?' n':'')+'" data-to="'+to+'">'+(k==Y?'<span class="i">✓</span>':k==N?'<span class="i">✕</span>':'')+l+'</button>'});
-  c.innerHTML=h+'</div>';$.appendChild(c);arm(c);reveal(c,n);
+  c.innerHTML=h+'</div>';$.appendChild(c);const im=c.querySelector('img');(im&&im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{arm(c);reveal(c,n)});
 }
 function go(n,open){
   if(busy)return;busy=true;tm.forEach(clearTimeout);tm=[];clearInterval(amb);
   const w=q('#sw');w&&w.remove();
   const old=$.firstElementChild;if(old){old.classList.remove('in');old.classList.add('out')}
-  setTimeout(()=>{$.innerHTML='';render(n,open);busy=false},old?450:0);
+  setTimeout(()=>{$.innerHTML='';render(n,open);busy=false},old?320:0);
 }
 const W=['เทียนขอโทษนะ','ขอโอกาสอีกครั้งนะ','เทียนรักพี่ยีนนะ','เทียนผิดไปแล้ว','ให้เทียนแก้ตัวนะ','ขอโทษจริงๆ','อย่าเพิ่งไปนะ','ขอเวลาพิสูจน์นะ','เทียนอยู่ตรงนี้เสมอ','เทียนสัญญานะ','รักพี่ยีนนะ','ขอโทษนะพี่ยีน'];
 function mk(x){const s=document.createElement('button');s.className='mini'+(x?' x':'');s.textContent=rnd(W);s.dataset.o=(.75+Math.random()*.25).toFixed(2);s.style.opacity=s.dataset.o;return s}
